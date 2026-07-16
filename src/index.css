@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* Typography System - Google Font Inter */
+
+@theme {
+  --color-primary: #6D28FF;
+  --color-primary-hover: #5B21D6;
+  --color-primary-light: #A78BFA;
+  --color-brand-purple: #7C3AED;
+  --color-brand-blue: #3B82F6;
+  --color-brand-success: #10B981;
+  --color-brand-warning: #F59E0B;
+  --color-brand-danger: #EF4444;
+  --color-brand-info: #0EA5E9;
+  
+  --color-app-bg: #FAFAFC;
+  --color-secondary-bg: #F5F7FB;
+  --color-card-bg: #FFFFFF;
+  --color-sidebar-bg: #FFFFFF;
+  --color-border-gray: #E5E7EB;
+  --color-divider-gray: #F1F5F9;
+
+  --color-txt-primary: #0F172A;
+  --color-txt-secondary: #475569;
+  --color-txt-muted: #94A3B8;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --radius-btn: 14px;
+  --radius-input: 14px;
+  --radius-terminal: 20px;
+  --radius-metric: 22px;
+  --radius-chart: 22px;
+  --radius-content: 24px;
+  --radius-dialog: 28px;
+  
+  --shadow-sm-custom: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-md-custom: 0 12px 40px rgba(15, 23, 42, 0.08);
+  --shadow-lg-custom: 0 24px 80px rgba(15, 23, 42, 0.12);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-app-bg);
+    color: var(--color-txt-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Heading system */
+  h1 {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Subtle Engineering Grid Background Pattern */
+.engineering-grid {
+  background-color: #FAFAFC;
+  background-image: 
+    linear-gradient(to right, rgba(109, 40, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(109, 40, 255, 0.012) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center top;
+}
+
+/* Custom Scrollbars to look like Linear/Notion */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D1D5DB;
+}
+
+/* Soft Pulsing Animation for Status indicators */
+@keyframes soft-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Shimmer animation for loading skeleton state */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite linear;
+}
